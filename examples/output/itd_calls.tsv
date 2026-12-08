@@ -1,0 +1,8 @@
+sample	locus	build	id	filter	kind	length	dup_start	insert_after	extra_bases	region	in_frame	reads	molecules	stutter_lengths	stutter_molecules	naive_itd_molecules	naive_wt_molecules	af_naive	matched_itd_molecules	matched_wt_molecules	af_matched	af_matched_ci_low	af_matched_ci_high	allelic_ratio	truth_af_pct	shared_with
+NEG-1	SYN	synthetic	none	NO_CALL	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+POS-1	SYN	synthetic	SYN:1450:36dup	PASS	dup	36	1415	1450	0	hotspot	True	1541	698		0	695	3275	0.17506	592	1382	0.2999	0.28009	0.32049	0.42836	30.3	POS-5 (same flowcell)
+POS-2	SYN	synthetic	SYN:1461:108dup	PASS	dup	108	1356	1461	2	hotspot	True	162	76		0	74	4032	0.018022	54	927	0.055046	0.042432	0.071131	0.058252	4.71	
+POS-3	SYN	synthetic	SYN:1470:15dup	PASS	dup	15	1456	1470	0	hotspot	True	2949	1334		0	1329	2815	0.3207	1151	1786	0.3919	0.37439	0.40968	0.64446	37.8	
+POS-3	SYN	synthetic	SYN:1440:63dup	PASS	dup	63	1381	1440	3	hotspot	True	412	187		0	186	3408	0.051753	147	1344	0.098592	0.084475	0.11477	0.10937	10.11	
+POS-4	SYN	synthetic	SYN:1470:120dup	PASS	dup	120	1351	1470	0	hotspot	True	638	284		0	283	4064	0.065102	185	673	0.21562	0.1894	0.24437	0.27489	20.27	
+POS-5	SYN	synthetic	SYN:1450:36dup	PASS	dup	36	1415	1450	0	hotspot	True	83	39		0	39	3789	0.010188	31	1882	0.016205	0.011439	0.02291	0.016472	2.07	POS-1 (same flowcell)

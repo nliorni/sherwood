@@ -1,0 +1,33 @@
+# Tests on every push and pull request: unit tests, an end-to-end run on
+# simulated reads, and a dry run of the Snakemake workflow on the tutorial.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash -el {0}   # login shell, so the conda environment is active
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          activate-environment: sherwood
+          environment-file: environment.yml
+          miniforge-version: latest
+          channel-priority: strict
+
+      - name: Unit and end-to-end tests
+        run: python -m pytest -q
+
+      - name: Tutorial (simulate, workflow, cohort report)
+        run: bash examples/tutorial.sh "$RUNNER_TEMP/tutorial"
+
+      - name: Tutorial recovers the simulated truth
+        run: python tests/ci/check_tutorial.py "$RUNNER_TEMP/tutorial/results/cohort/itd_calls.tsv"

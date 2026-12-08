@@ -1,0 +1,46 @@
+site_name: sherwood
+site_description: Size and quantify tandem duplications (FLT3-ITD) from primer-anchored amplicon reads, without the length bias
+site_url: https://nliorni.github.io/sherwood/
+repo_url: https://github.com/nliorni/sherwood
+repo_name: nliorni/sherwood
+copyright: Copyright &copy; 2026 nliorni, MIT license
+
+theme:
+  name: material
+  logo: images/logo-mark.svg
+  favicon: images/logo-mark.svg
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: green
+      accent: deep orange
+      toggle: {icon: material/weather-night, name: Dark mode}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: green
+      accent: deep orange
+      toggle: {icon: material/weather-sunny, name: Light mode}
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - toc.follow
+
+nav:
+  - Home: index.md
+  - Installation: installation.md
+  - Tutorial: tutorial.md
+  - Usage: usage.md
+  - Inputs: inputs.md
+  - Outputs: outputs.md
+  - Methods: methods.md
+  - FAQ: faq.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc: {permalink: true}
+  - pymdownx.superfences
+  - pymdownx.highlight

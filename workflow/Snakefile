@@ -1,0 +1,95 @@
+# sherwood: one `sherwood call` per sample, then one `sherwood cohort`.
+#
+#   snakemake -s workflow/Snakefile --configfile config/config.yaml -c 8
+#   snakemake -s workflow/Snakefile --configfile config/config.yaml --profile workflow/profiles/slurm
+#
+# The samplesheet (TSV or CSV) has columns sample, r1, r2 and, optionally,
+# comparator: allele fractions from another method as LEN:AF_PCT[;LEN:AF_PCT].
+
+import csv
+import os
+
+from snakemake.utils import min_version
+
+min_version("9.0")
+
+
+def read_samplesheet(path):
+    with open(path) as fh:
+        dialect = "excel-tab" if "\t" in fh.readline() else "excel"
+        fh.seek(0)
+        rows = [r for r in csv.DictReader(fh, dialect=dialect) if r.get("sample")]
+    base = os.path.dirname(os.path.abspath(path))
+    samples = {}
+    for r in rows:
+        name = r["sample"].strip()
+        if name in samples:
+            raise ValueError(f"samplesheet: sample {name} appears twice")
+        samples[name] = {k: os.path.join(base, r[k].strip()) for k in ("r1", "r2")}
+    return samples
+
+
+SAMPLES = read_samplesheet(config["samplesheet"])
+OUT = config["output"]
+CALL = config.get("call", {})
+
+
+def opt(flag, value):
+    return f"{flag} {value}" if value not in (None, "") else ""
+
+
+rule all:
+    input:
+        os.path.join(OUT, "cohort", "report.html"),
+
+
+rule call:
+    input:
+        r1=lambda w: SAMPLES[w.sample]["r1"],
+        r2=lambda w: SAMPLES[w.sample]["r2"],
+        reference=config["reference"],
+        panel=config["panel"],
+    output:
+        json=os.path.join(OUT, "samples", "{sample}.sherwood.json"),
+        calls=os.path.join(OUT, "samples", "{sample}.calls.tsv"),
+        events=os.path.join(OUT, "samples", "{sample}.events.tsv"),
+        vcf=os.path.join(OUT, "samples", "{sample}.vcf"),
+    params:
+        locus=config.get("locus", "flt3"),
+        preset=config.get("preset", "archer_variantplex"),
+        extra=" ".join(filter(None, [
+            opt("--build", config.get("build")),
+            opt("--min-molecules", CALL.get("min_molecules")),
+            opt("-k", CALL.get("k")),
+        ])),
+    log:
+        os.path.join(OUT, "logs", "call", "{sample}.log"),
+    threads: 2  # the caller runs on one core; the second decompresses the FASTQs (pigz)
+    resources:
+        mem_mb=lambda w, attempt: 4000 * attempt,
+        runtime=lambda w, attempt: 60 * attempt,
+    shell:
+        "sherwood call --sample {wildcards.sample} --r1 {input.r1} --r2 {input.r2} "
+        "--reference {input.reference} --panel {input.panel} --locus {params.locus} "
+        "--preset {params.preset} {params.extra} --out {OUT}/samples > {log} 2>&1"
+
+
+rule cohort:
+    input:
+        expand(os.path.join(OUT, "samples", "{sample}.sherwood.json"), sample=SAMPLES),
+    output:
+        os.path.join(OUT, "cohort", "report.html"),
+        os.path.join(OUT, "cohort", "itd_calls.tsv"),
+        os.path.join(OUT, "cohort", "sensitivity.tsv"),
+        os.path.join(OUT, "cohort", "shared_junctions.tsv"),
+    params:
+        sheet=config["samplesheet"],
+        name=config.get("comparator_name", "comparator"),
+    log:
+        os.path.join(OUT, "logs", "cohort.log"),
+    resources:
+        mem_mb=2000,
+        runtime=20,
+    shell:
+        "sherwood cohort {input} --out {OUT}/cohort --samplesheet {params.sheet} "
+        "--comparator-name {params.name} > {log} 2>&1"

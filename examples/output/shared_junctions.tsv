@@ -1,0 +1,3 @@
+locus	insert_after	length	sample	molecules	af_matched	af_naive	flowcell	index
+SYN	1450	36	POS-1	698	0.2999	0.17506	FCSIM	ACGTACGT+TGCATGCA
+SYN	1450	36	POS-5	39	0.016205	0.010188	FCSIM	ACGTACGT+TGCATGCA

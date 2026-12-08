@@ -1,0 +1,3 @@
+sample	r1	r2	comparator
+SAMPLE-1	fastq/SAMPLE-1_R1.fastq.gz	fastq/SAMPLE-1_R2.fastq.gz	36:12.5
+SAMPLE-2	fastq/SAMPLE-2_R1.fastq.gz	fastq/SAMPLE-2_R2.fastq.gz	

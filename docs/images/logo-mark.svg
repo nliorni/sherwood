@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="sherwood">
+  <title>sherwood</title>
+  <rect width="64" height="64" rx="12" fill="#2E6B3F"/>
+  <rect x="8" y="29" width="10" height="7" rx="3" fill="#ffffff"/>
+  <rect x="20" y="29" width="11" height="7" rx="3" fill="#E4572E"/>
+  <rect x="33" y="29" width="11" height="7" rx="3" fill="#E4572E"/>
+  <path d="M44,22 L57,32.5 L44,43 L47,32.5 Z" fill="#ffffff"/>
+</svg>

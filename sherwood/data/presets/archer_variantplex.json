@@ -1,0 +1,12 @@
+{
+  "name": "archer_variantplex",
+  "description": "Anchored multiplex PCR (Archer VariantPlex style). R1: 8-nt UMI, 13-nt linker, insert from the random end. R2: gene-specific primer, insert, then read-through into the reverse-complemented linker.",
+  "umi_read": "R1",
+  "umi_length": 8,
+  "linker": "AACCGCCAGGAGT",
+  "primer_read": "R2",
+  "adapter_r1": "AGATCGGAAGAGC",
+  "readthrough_r2": "ACTCCTGGCGGTT",
+  "primer_seed": 14,
+  "max_primer_offset": 4
+}

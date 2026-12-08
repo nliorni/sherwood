@@ -1,0 +1,97 @@
+{
+  "name": "FLT3",
+  "description": "FLT3 internal tandem duplications in the juxtamembrane domain (exon 14) and the first tyrosine kinase domain (exon 15), NM_004119.3. Exon numbering follows the current transcript (exons 14/15 were called 11/12 in older literature). FLT3 is on the minus strand. Region boundaries are approximate (to a few bases) and only label calls.",
+  "transcript": "NM_004119.3",
+  "gene_strand": "-",
+  "event_types": [
+    "dup"
+  ],
+  "require_in_frame": true,
+  "max_insertion": 500,
+  "lod_lengths": [
+    15,
+    60,
+    120
+  ],
+  "builds": {
+    "GRCh37": {
+      "chrom": "chr13",
+      "chrom_length": 115169878,
+      "window": [
+        28607400,
+        28609200
+      ],
+      "hotspot": [
+        28608000,
+        28608360
+      ],
+      "trace_window": [
+        28608210,
+        28608360
+      ],
+      "lod_site": 28608285,
+      "regions": [
+        {
+          "name": "exon 15 (TKD1)",
+          "start": 28608024,
+          "end": 28608128
+        },
+        {
+          "name": "intron 14",
+          "start": 28608129,
+          "end": 28608218
+        },
+        {
+          "name": "exon 14 (JMD)",
+          "start": 28608219,
+          "end": 28608351
+        },
+        {
+          "name": "intron 13",
+          "start": 28608352,
+          "end": 28608437
+        }
+      ]
+    },
+    "GRCh38": {
+      "note": "GRCh37 coordinates shifted by the constant GRCh37-GRCh38 offset of the FLT3 gene (574,137 bp); not yet validated on GRCh38 data.",
+      "chrom": "chr13",
+      "chrom_length": 114364328,
+      "window": [
+        28033263,
+        28035063
+      ],
+      "hotspot": [
+        28033863,
+        28034223
+      ],
+      "trace_window": [
+        28034073,
+        28034223
+      ],
+      "lod_site": 28034148,
+      "regions": [
+        {
+          "name": "exon 15 (TKD1)",
+          "start": 28033887,
+          "end": 28033991
+        },
+        {
+          "name": "intron 14",
+          "start": 28033992,
+          "end": 28034081
+        },
+        {
+          "name": "exon 14 (JMD)",
+          "start": 28034082,
+          "end": 28034214
+        },
+        {
+          "name": "intron 13",
+          "start": 28034215,
+          "end": 28034300
+        }
+      ]
+    }
+  }
+}

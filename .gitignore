@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.snakemake/
+results/
+site/
+# never commit sequencing data or vendor panel files
+*.fastq
+*.fastq.gz
+*.fq.gz
+*.bam
+*.gtf
+!tests/**/*.gtf
+sherwood_tutorial/

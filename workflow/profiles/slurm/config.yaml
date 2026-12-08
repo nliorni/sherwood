@@ -1,0 +1,10 @@
+# One Slurm job per rule. Set the partition (and account, if your site needs
+# one) below, or on the command line: --default-resources slurm_partition=defq
+executor: slurm
+jobs: 50
+latency-wait: 60
+retries: 2             # each retry asks for more memory and walltime (see the rules)
+printshellcmds: true
+default-resources:
+  slurm_partition: defq
+  # slurm_account: my_account

@@ -1,0 +1,2 @@
+sample	locus	build	id	kind	length	dup_start	insert_after	extra_bases	region	in_frame	reads	molecules	stutter_lengths	stutter_molecules	naive_itd_molecules	naive_wt_molecules	af_naive	matched_itd_molecules	matched_wt_molecules	af_matched	af_matched_ci_low	af_matched_ci_high	allelic_ratio	filter
+POS-1	SYN	synthetic	SYN:1450:36dup	dup	36	1415	1450	0	hotspot	True	1541	698		0	695	3275	0.17506	592	1382	0.2999	0.28009	0.32049	0.42836	PASS

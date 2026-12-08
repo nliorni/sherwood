@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use sherwood, please cite it as below, together with the methods listed in docs/methods.md."
+title: "sherwood: alignment-free sizing and length-unbiased quantification of tandem duplications in primer-anchored amplicon sequencing"
+abstract: >-
+  sherwood finds tandem duplications, such as FLT3 internal tandem
+  duplications, in targeted DNA sequencing made with primer-anchored
+  (anchored multiplex) PCR. Reads are placed on the locus with unique
+  k-mers, without a genome aligner, and collapsed to UMI-defined molecules.
+  For each duplication sherwood reports its exact length and junction, a
+  naive allele fraction, and a reach-matched allele fraction that holds
+  wild-type and duplicated alleles to the same read-length requirement and so
+  removes the bias against long duplications. Per sample it reports library
+  saturation and a Poisson detection limit.
+authors:
+  - family-names: "Liorni"
+    given-names: "N."
+version: 0.1.0
+date-released: 2026-12-08
+license: MIT
+repository-code: "https://github.com/nliorni/sherwood"
+url: "https://nliorni.github.io/sherwood"
+keywords:
+  - FLT3-ITD
+  - tandem-duplication
+  - acute-myeloid-leukemia
+  - amplicon-sequencing
+  - anchored-multiplex-pcr
+  - UMI
+  - measurable-residual-disease
+  - snakemake
+  - bioinformatics

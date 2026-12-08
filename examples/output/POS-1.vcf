@@ -1,0 +1,20 @@
+##fileformat=VCFv4.2
+##source=sherwood 0.1.0
+##reference=synthetic
+##contig=<ID=chrS,length=3000>
+##FILTER=<ID=frameshift,Description="Insertion length not a multiple of 3">
+##FILTER=<ID=outside_hotspot,Description="Insertion point outside the locus hotspot">
+##FILTER=<ID=too_long,Description="Longer than the locus maximum">
+##FILTER=<ID=low_support,Description="Fewer molecules than --min-molecules">
+##FILTER=<ID=not_dup,Description="Not a tandem duplication">
+##FILTER=<ID=not_dup_or_ins,Description="Neither duplication nor insertion">
+##INFO=<ID=SVTYPE,Number=1,Type=String,Description="DUP (tandem duplication) or INS">
+##INFO=<ID=SVLEN,Number=1,Type=Integer,Description="Inserted length: duplicated segment plus non-templated bases">
+##INFO=<ID=DUPSTART,Number=1,Type=Integer,Description="First reference base of the duplicated segment">
+##INFO=<ID=MOL,Number=1,Type=Integer,Description="Unique molecules carrying the event">
+##INFO=<ID=AFN,Number=1,Type=Float,Description="Naive allele fraction over molecules">
+##INFO=<ID=AFM,Number=1,Type=Float,Description="Reach-matched allele fraction over molecules">
+##INFO=<ID=AFMCI,Number=2,Type=Float,Description="95% Wilson interval of AFM">
+##ALT=<ID=INS,Description="Insertion of unresolved sequence">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
+chrS	1450	SYN:1450:36dup	T	TGACGGCCCATGTGGGGAACGTGAACGTACGGCCAGT	.	PASS	SVTYPE=DUP;SVLEN=36;MOL=698;DUPSTART=1415;AFN=0.17506;AFM=0.2999;AFMCI=0.28009,0.32049
