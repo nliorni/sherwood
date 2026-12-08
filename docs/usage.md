@@ -1,13 +1,69 @@
 # Usage
 
-sherwood has four commands, and a Snakemake workflow that runs them on a cohort.
+sherwood has five commands. `run` is the one to use for a cohort; it calls `call` and
+`cohort` for you.
 
 ```
+sherwood run        a whole cohort from a samplesheet
 sherwood call       one sample: calls, allele fractions, sensitivity
 sherwood cohort     all samples: tables, shared junctions, HTML report
 sherwood simulate   read pairs with ITDs of known length and allele fraction
 sherwood loci       list built-in loci and presets
 ```
+
+## `sherwood run`
+
+Calls every sample of a samplesheet, several at a time, then builds the cohort tables and
+report.
+
+```bash
+sherwood run --samplesheet samples.tsv \
+    --reference hg19.fa --panel panel_primers.gtf --locus flt3 \
+    --out results -j 4
+```
+
+**The samplesheet** is a TSV or CSV file with columns `sample`, `r1`, `r2` and, optionally,
+`comparator` (see [`sherwood cohort`](#sherwood-cohort)). FASTQ paths are relative to the
+samplesheet's folder; `examples/samples.tsv` is a template:
+
+```
+sample   r1                          r2                          comparator
+S1       fastq/S1_R1_001.fastq.gz    fastq/S1_R2_001.fastq.gz    36:12.5
+S2       fastq/S2_R1_001.fastq.gz    fastq/S2_R2_001.fastq.gz
+```
+
+Every FASTQ is checked before anything runs. Duplicate sample names and missing files are
+listed together, and the run stops.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--samplesheet` | required | The samplesheet |
+| `--reference`, `--panel`, `--locus`, `--preset`, `--build`, `--min-molecules`, `-k` | | As for [`sherwood call`](#sherwood-call), for all samples |
+| `--out` | required | Output folder: `samples/`, `cohort/` and `logs/` |
+| `-j`, `--jobs` | 1 | Samples called at a time. Each uses one core plus a decompression process, and about 1 GB per million locus read pairs |
+| `--force` | off | Call every sample again, even those with results already |
+| `--comparator-name` | `comparator` | Label for the samplesheet's comparator column |
+
+**Re-running is safe.** A sample with an existing `samples/<sample>.sherwood.json` is not
+called again, so an interrupted run, or a samplesheet with samples added, picks up where it
+stopped. The cohort tables are always rebuilt. Use `--force` after changing `--min-molecules`,
+`-k`, the panel or the locus.
+
+**A failing sample does not stop the others.** It is reported with its error, its log is
+in `logs/<sample>.log`, and the cohort is built from the samples that succeeded. The command
+then exits with an error that lists the failed samples.
+
+### On a Slurm cluster
+
+A cohort fits in one job: tens of samples take minutes. Edit the paths and resources in
+`examples/slurm.sh`, then:
+
+```bash
+sbatch examples/slurm.sh
+```
+
+The script runs `sherwood run -j` with half the allocated cores. If the job hits its time
+limit, submit it again: finished samples are kept.
 
 ## `sherwood call`
 
@@ -88,51 +144,3 @@ JSON.
 ## `sherwood loci`
 
 Lists the built-in loci with their builds, and the presets.
-
-## The Snakemake workflow
-
-`workflow/Snakefile` runs `sherwood call` per sample and `sherwood cohort` once.
-
-**1. Samplesheet** (TSV or CSV). FASTQ paths are relative to the samplesheet:
-
-```
-sample   r1                          r2                          comparator
-S1       fastq/S1_R1_001.fastq.gz    fastq/S1_R2_001.fastq.gz    36:12.5
-S2       fastq/S2_R1_001.fastq.gz    fastq/S2_R2_001.fastq.gz
-```
-
-**2. Configuration**: copy `config/config.yaml` and set the samplesheet, output folder,
-reference and panel:
-
-```yaml
-samplesheet: config/samples.tsv
-output: results
-reference: /data/ref/hg19.fa
-panel: /data/panel/panel_primers.gtf
-locus: flt3
-preset: archer_variantplex
-build:                         # empty: detect from the reference
-comparator_name: comparator
-call:
-  min_molecules: 2
-  k: 16
-```
-
-**3. Run**:
-
-```bash
-# dry run: check the samplesheet and inputs
-snakemake -s workflow/Snakefile --configfile my_config.yaml -n
-
-# locally, 8 cores
-snakemake -s workflow/Snakefile --configfile my_config.yaml -c 8
-
-# one Slurm job per sample (edit the partition in workflow/profiles/slurm/config.yaml)
-snakemake -s workflow/Snakefile --configfile my_config.yaml --profile workflow/profiles/slurm
-```
-
-On a cluster, run Snakemake itself from a login node inside `tmux`/`screen`, or submit it as
-a small long-running job. Failed jobs are retried twice, each time with more memory and
-walltime.
-
-Outputs land in `<output>/samples/`, `<output>/cohort/` and `<output>/logs/`.

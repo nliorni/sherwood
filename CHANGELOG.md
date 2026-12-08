@@ -25,5 +25,5 @@ All notable changes to this project are documented here. The format follows
   synthetic locus.
 - Built-in FLT3 locus (GRCh37; GRCh38 lifted over, not yet validated) and a read-structure
   preset compatible with Archer VariantPlex.
-- Snakemake workflow with a Slurm profile; tutorial on a simulated cohort; unit and
-  end-to-end tests; documentation site.
+- `sherwood run`: a whole cohort from a samplesheet, samples in parallel, resumable; example
+  Slurm script; tutorial on a simulated cohort; unit and end-to-end tests; documentation site.

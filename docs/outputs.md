@@ -13,7 +13,11 @@ results/
 │   ├── sensitivity.tsv           molecules, saturation, detection limits per sample
 │   └── shared_junctions.tsv      ITDs found in more than one sample
 └── logs/
+    └── <sample>.log              summary or error of each sample
 ```
+
+This is the layout `sherwood run` writes; `sherwood call` and `sherwood cohort` write into the
+folder given with `--out`.
 
 Examples from the [tutorial](tutorial.md) are in `examples/output/`.
 

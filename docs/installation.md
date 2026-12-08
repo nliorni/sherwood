@@ -5,7 +5,6 @@
 - Linux or macOS, Python ≥ 3.9.
 - For the cohort report: matplotlib (figures) and openpyxl (Excel). Without them, the report
   has tables only and no `.xlsx` is written.
-- For the workflow: Snakemake ≥ 9, and `snakemake-executor-plugin-slurm` to submit to Slurm.
 - `pigz` is used to decompress FASTQs when it is installed; otherwise Python's gzip is used.
 - Memory grows with the number of locus read pairs, about 1 GB per million (80 MB for the
   88,000 pairs of a tutorial sample). Each sample uses one core, plus one for decompression.
@@ -30,8 +29,8 @@ sherwood --version
 pip install "sherwood[report] @ git+https://github.com/nliorni/sherwood.git"
 ```
 
-`[report]` adds matplotlib and openpyxl; leave it out for a calling-only install. The Snakemake
-workflow lives in the repository, so clone it to use the workflow.
+`[report]` adds matplotlib and openpyxl; leave it out for a calling-only install. The tutorial
+and the example Slurm script are in the repository's `examples/` folder.
 
 ## Check the installation
 

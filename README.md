@@ -13,7 +13,6 @@
   <a href="https://github.com/nliorni/sherwood/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/nliorni/sherwood/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://nliorni.github.io/sherwood"><img alt="Docs" src="https://img.shields.io/badge/docs-github%20pages-2E6B3F"></a>
   <img alt="Python" src="https://img.shields.io/badge/python-%E2%89%A53.9-2E6B3F">
-  <img alt="Snakemake" src="https://img.shields.io/badge/snakemake-9.16-3C4B9A">
   <img alt="Reference" src="https://img.shields.io/badge/reference-GRCh37%20%7C%20GRCh38-3C4B9A">
   <img alt="License" src="https://img.shields.io/badge/license-MIT-green">
 </p>
@@ -67,11 +66,11 @@ getITD) recover the insertion itself well. sherwood is built around three furthe
 
 | Command | What it does |
 |---|---|
+| `sherwood run` | A whole cohort from a samplesheet: `call` on every sample, several at a time, then `cohort`. Finished samples are skipped when it is run again. |
 | `sherwood call` | One sample: read structure, k-mer placement, pair merging, molecules, events, both allele fractions, filters, saturation, detection limit, in-silico fragment-analysis trace. Writes JSON, TSV and VCF. |
 | `sherwood cohort` | All samples: one calls table (TSV and Excel), a sensitivity table, junctions shared between samples, and a self-contained HTML report. Optionally lists another method's allele fractions next to each call. |
 | `sherwood simulate` | Read pairs with ITDs of known length and allele fraction, in the read structure of a preset, on a real locus or a synthetic one. Used by the tests and the tutorial. |
 | `sherwood loci` | Lists the built-in loci and read-structure presets. |
-| `workflow/Snakefile` | Runs `call` on every sample of a samplesheet, then `cohort`, locally or one Slurm job per sample. |
 
 - **No aligner, no BAM.** Reads are placed on a ~2 kb window with k-mers that occur once in it.
   Duplications of any length up to the fragment size are found, including ones with
@@ -90,7 +89,7 @@ getITD) recover the insertion itself well. sherwood is built around three furthe
 ## Quick start
 
 ```bash
-# 1. Environment (Python, Snakemake, the Slurm executor plugin, report libraries) and sherwood itself
+# 1. Environment (Python, report libraries) and sherwood itself
 git clone https://github.com/nliorni/sherwood.git && cd sherwood
 conda env create -f environment.yml
 conda activate sherwood
@@ -102,10 +101,10 @@ bash examples/tutorial.sh            # report in sherwood_tutorial/results/cohor
 sherwood call --sample S1 --r1 S1_R1.fastq.gz --r2 S1_R2.fastq.gz \
     --reference hg19.fa --panel panel_primers.gtf --locus flt3 --out results/
 
-# 4. A cohort: fill in config/samples.tsv and config/config.yaml, then
-snakemake -s workflow/Snakefile --configfile config/config.yaml -c 8
-# ...or one Slurm job per sample
-snakemake -s workflow/Snakefile --configfile config/config.yaml --profile workflow/profiles/slurm
+# 4. A cohort: a samplesheet with columns sample, r1, r2 (see examples/samples.tsv)
+sherwood run --samplesheet samples.tsv --reference hg19.fa --panel panel_primers.gtf \
+    --locus flt3 --out results/ -j 4
+# ...or as one Slurm job: edit and submit examples/slurm.sh
 ```
 
 ## How it works
@@ -134,7 +133,7 @@ Also published as a website: **https://nliorni.github.io/sherwood**
 | Document | Contents |
 |---|---|
 | [docs/installation.md](docs/installation.md) | Requirements, conda environment, pip install, reference genome |
-| [docs/usage.md](docs/usage.md) | Every command and option, the Snakemake workflow, Slurm |
+| [docs/usage.md](docs/usage.md) | Every command and option, cohorts, Slurm |
 | [docs/inputs.md](docs/inputs.md) | FASTQ read structure, panel files, presets, the locus catalog, adding a locus |
 | [docs/outputs.md](docs/outputs.md) | Every output file and column, and how to read them |
 | [docs/methods.md](docs/methods.md) | The algorithm, the reach-matched estimator and its derivation, saturation, detection limit, limitations, references |

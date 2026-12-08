@@ -1,5 +1,5 @@
 # Tests on every push and pull request: unit tests, an end-to-end run on
-# simulated reads, and a dry run of the Snakemake workflow on the tutorial.
+# simulated reads, and the tutorial cohort checked against its truth.
 name: ci
 
 on:
@@ -26,7 +26,7 @@ jobs:
       - name: Unit and end-to-end tests
         run: python -m pytest -q
 
-      - name: Tutorial (simulate, workflow, cohort report)
+      - name: Tutorial (simulate, sherwood run, cohort report)
         run: bash examples/tutorial.sh "$RUNNER_TEMP/tutorial"
 
       - name: Tutorial recovers the simulated truth

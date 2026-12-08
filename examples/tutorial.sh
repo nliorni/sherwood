@@ -1,13 +1,12 @@
 #!/usr/bin/env bash
-# Tutorial: simulate a small cohort with known ITDs on a synthetic locus, run the
-# workflow on it, and compare the calls with the truth. No external data needed;
-# takes a few minutes on a laptop.
+# Tutorial: simulate a small cohort with known ITDs on a synthetic locus, run
+# sherwood on it, and compare the calls with the truth. No external data needed;
+# takes about a minute on a laptop.
 #
 #   bash examples/tutorial.sh [workdir]        (default: sherwood_tutorial)
 set -euo pipefail
 
 WD=${1:-sherwood_tutorial}
-REPO=$(cd "$(dirname "$0")/.." && pwd)
 mkdir -p "$WD"
 cd "$WD"
 
@@ -36,19 +35,10 @@ with open("samples.tsv", "w") as fh:
         fh.write(f"{s}\tfastq/{s}_S1_L001_R1_001.fastq.gz\tfastq/{s}_S1_L001_R2_001.fastq.gz\t{';'.join(items)}\n")
 PY
 
-# 3. Configuration for the synthetic locus.
-cat > config.yaml <<YAML
-samplesheet: samples.tsv
-output: results
-reference: fastq/synthetic.fa
-panel: fastq/synthetic_panel.bed
-locus: fastq/synthetic_locus.json
-preset: archer_variantplex
-build: synthetic
-comparator_name: truth
-YAML
-
-# 4. Run.
-snakemake -s "$REPO/workflow/Snakefile" --configfile config.yaml -c 4 -q
+# 3. Run every sample, then the cohort tables and report.
+sherwood run --samplesheet samples.tsv --out results \
+  --reference fastq/synthetic.fa --panel fastq/synthetic_panel.bed \
+  --locus fastq/synthetic_locus.json --build synthetic \
+  --comparator-name truth -j 4
 
 echo "Report: $WD/results/cohort/report.html"

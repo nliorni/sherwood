@@ -61,3 +61,20 @@ def test_cohort_tables(sim):
         rows = list(csv.DictReader(fh, delimiter="\t"))
     assert {r["sample"] for r in rows} == {"A", "B", "NEG"}
     assert (d / "cohort" / "report.html").stat().st_size > 1000
+
+
+def test_run_whole_cohort_and_resume(sim, capsys):
+    from sherwood.runner import run as run_cohort
+    d, _, _ = sim
+    sheet = d / "samples.tsv"
+    sheet.write_text("sample\tr1\tr2\tcomparator\n" + "".join(
+        f"{s}\t{s}_S1_L001_R1_001.fastq.gz\t{s}_S1_L001_R2_001.fastq.gz\t\n" for s in ("A", "NEG")))
+    ref, panel, locus = (str(d / f) for f in ("synthetic.fa", "synthetic_panel.bed", "synthetic_locus.json"))
+    out = d / "run"
+    run_cohort(str(sheet), str(out), ref, panel, locus=locus, build="synthetic", jobs=2)
+    assert (out / "samples" / "A.sherwood.json").exists()
+    assert (out / "logs" / "NEG.log").exists()
+    assert (out / "cohort" / "itd_calls.tsv").exists()
+    capsys.readouterr()
+    run_cohort(str(sheet), str(out), ref, panel, locus=locus, build="synthetic", jobs=2)
+    assert "0 to call (2 already done" in capsys.readouterr().err

@@ -1,4 +1,4 @@
-"""Command-line interface: sherwood {call,cohort,simulate,loci}."""
+"""Command-line interface: sherwood {run,call,cohort,simulate,loci}."""
 
 import argparse
 import sys
@@ -8,15 +8,17 @@ from sherwood import __version__
 
 def _call(a):
     from sherwood.call import run
+    from sherwood.runner import summary
     res = run(a.sample, a.r1, a.r2, a.reference, a.panel, a.locus, a.preset, a.out,
               build=a.build, k=a.k, min_molecules=a.min_molecules, max_pairs=a.max_pairs)
-    c = res["counts"]
-    print(f"{a.sample}: {res['locus']['name']} ({res['locus']['build']}): {c['locus_pairs']} locus pairs of {c['pairs']}, "
-          f"{c['molecules']} molecules, {len(res['calls'])} call(s)", file=sys.stderr)
-    for call in res["calls"]:
-        afm = "NA" if call["af_matched"] is None else f"{100 * call['af_matched']:.2f}%"
-        print(f"  {call['id']}  {call['region']}  molecules={call['molecules']}  "
-              f"AF naive={100 * call['af_naive']:.2f}%  matched={afm}", file=sys.stderr)
+    print(summary(res), file=sys.stderr)
+
+
+def _run(a):
+    from sherwood.runner import run
+    run(a.samplesheet, a.out, a.reference, a.panel, locus=a.locus, preset=a.preset, build=a.build,
+        k=a.k, min_molecules=a.min_molecules, jobs=a.jobs, force=a.force,
+        comparator_name=a.comparator_name)
 
 
 def _cohort(a):
@@ -62,6 +64,24 @@ def build_parser():
                     "in primer-anchored amplicon sequencing.")
     ap.add_argument("--version", action="version", version=f"sherwood {__version__}")
     sub = ap.add_subparsers(dest="command", required=True)
+
+    r = sub.add_parser("run", help="a whole cohort from a samplesheet: call every sample, then cohort")
+    r.add_argument("--samplesheet", required=True,
+                   help="TSV/CSV with columns sample, r1, r2 [, comparator]; FASTQ paths relative to it")
+    r.add_argument("--reference", required=True, help="genome FASTA with a .fai index")
+    r.add_argument("--panel", required=True, help="primer design: GTF/GFF primer_bind features, or BED6")
+    r.add_argument("--out", required=True, help="output folder (samples/, cohort/, logs/)")
+    r.add_argument("--locus", default="flt3", help="built-in locus (see `sherwood loci`) or a locus JSON")
+    r.add_argument("--preset", default="archer_variantplex", help="read-structure preset or a preset JSON")
+    r.add_argument("--build", help="genome build of the locus catalog; detected from the reference if omitted")
+    r.add_argument("-j", "--jobs", type=int, default=1,
+                   help="samples called at a time (default 1; each needs ~1 GB per million locus pairs)")
+    r.add_argument("--force", action="store_true", help="call samples again even if their results exist")
+    r.add_argument("--min-molecules", type=int, default=2, help="molecules needed for a call (default 2)")
+    r.add_argument("-k", type=int, default=16, help="k-mer length for read placement (default 16)")
+    r.add_argument("--comparator-name", default="comparator",
+                   help="label for the samplesheet's comparator column (default comparator)")
+    r.set_defaults(func=_run)
 
     c = sub.add_parser("call", help="call and quantify tandem duplications in one sample")
     c.add_argument("--sample", required=True, help="sample name, used for output files")

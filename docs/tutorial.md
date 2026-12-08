@@ -27,9 +27,8 @@ times, with 0.3% substitution errors:
 **2. Writes a samplesheet** whose `comparator` column holds the simulated truth: the allele
 fraction actually realized over molecules, in `fastq/truth.tsv`.
 
-**3. Writes a config** pointing at the synthetic reference, panel and locus.
-
-**4. Runs the workflow**: `sherwood call` on each sample, then `sherwood cohort`.
+**3. Runs `sherwood run`** on the samplesheet, with the synthetic reference, panel and locus:
+`sherwood call` on each sample, four at a time, then `sherwood cohort`.
 
 ## Results
 

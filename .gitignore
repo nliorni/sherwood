@@ -4,7 +4,6 @@ __pycache__/
 build/
 dist/
 .pytest_cache/
-.snakemake/
 results/
 site/
 # never commit sequencing data or vendor panel files

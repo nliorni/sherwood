@@ -23,7 +23,7 @@ DNA would improve sensitivity.
 |---|---|
 | [Installation](installation.md) | Conda environment, pip, reference genome |
 | [Tutorial](tutorial.md) | A simulated cohort from FASTQ to report in about a minute |
-| [Usage](usage.md) | Commands, options, the Snakemake workflow, Slurm |
+| [Usage](usage.md) | Commands, options, cohorts, Slurm |
 | [Inputs](inputs.md) | Read structure, panel files, presets, loci |
 | [Outputs](outputs.md) | Every file and column, and how to read them |
 | [Methods](methods.md) | The algorithm and the estimator, with its derivation and limitations |
