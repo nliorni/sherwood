@@ -416,7 +416,9 @@ class Caller:
             reasons.append("outside_hotspot")
         if call["length"] > loc["max_insertion"]:
             reasons.append("too_long")
-        if call["naive_itd_molecules"] < self.min_molecules:
+        # the junction itself must be seen in enough molecules, not only reads that
+        # match it within the tolerance (those can belong to a larger nearby event)
+        if min(call["naive_itd_molecules"], call["molecules"]) < self.min_molecules:
             reasons.append("low_support")
         return reasons or ["PASS"]
 

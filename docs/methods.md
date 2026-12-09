@@ -221,7 +221,7 @@ A call is `PASS` when all of the following hold. Otherwise the failed filters ar
 | `frameshift` | the locus requires in-frame events (`require_in_frame`) and *d* is not a multiple of 3 |
 | `outside_hotspot` | the insertion point is outside the locus hotspot |
 | `too_long` | *d* exceeds the locus `max_insertion` |
-| `low_support` | fewer unique molecules carry the event than `--min-molecules` (default 2) |
+| `low_support` | fewer unique molecules than `--min-molecules` (default 2) show the junction itself, or carry the event |
 
 ## 8. Sensitivity
 
