@@ -40,7 +40,7 @@ from sherwood.seqio import fetch, rc, read_fai, read_pairs, run_info
 
 ANCHOR = 10          # bases each side of the insertion point for the naive denominator
 JUNCTION_TOL = 3     # slack when matching a read's junction interval to an event's
-STUTTER_DLEN = 2     # |length difference| for an event to be stutter of a larger one
+STUTTER_DLEN = 2     # |length difference| for an event to fold into a larger one
 STUTTER_DPOS = 10
 STUTTER_RATIO = 5    # the parent must have >= 5x the stutter's pairs
 FRACTIONS = [i / 10 for i in range(1, 11)]
@@ -287,7 +287,9 @@ class Caller:
         for ev in events:
             parent = None
             for f in families:
-                if (ev["d"] != f["d"] and abs(ev["d"] - f["d"]) <= STUTTER_DLEN
+                # PCR stutter (length +-1-2 bp) and junctions displaced by sequencing
+                # errors (same length, a few bp away) of a much larger event belong to it.
+                if (abs(ev["d"] - f["d"]) <= STUTTER_DLEN
                         and abs(ev["e"] - f["e"]) <= STUTTER_DPOS
                         and len(f["pairs"]) >= STUTTER_RATIO * len(ev["pairs"])):
                     parent = f
@@ -394,7 +396,7 @@ class Caller:
             "extra_bases": d0 - dup_len if is_dup else None,
             "region": region, "in_frame": d0 % 3 == 0, "sequence": fam["seq"],
             "reads": len(fam["pairs"]), "molecules": len({self.pairs[i].mol for i in fam["pairs"]}),
-            "stutter_lengths": sorted({st["d"] for st in fam["stutter"]}),
+            "stutter_lengths": sorted({st["d"] for st in fam["stutter"] if st["d"] != d0}),
             "stutter_molecules": len(stutter_mols),
             "naive_itd_molecules": n_itd, "naive_wt_molecules": n_wt, "af_naive": af_n,
             "matched_itd_molecules": m_itd, "matched_wt_molecules": m_wt, "af_matched": af_m,

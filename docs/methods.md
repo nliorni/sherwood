@@ -119,9 +119,11 @@ Junctions are collected from every read and merged fragment. For each length *d*
 whose intervals [*e*, *q* + *d* − 1] overlap (with 3 bp of slack) form one event. The inserted
 sequence reported is the most frequent complete one among the event's reads.
 
-PCR slippage on a duplication produces minor products one or two bases longer or shorter.
-An event is folded into a larger one as **stutter** when its length differs by ≤ 2 bp, its
-junction lies within 10 bp, and it has at most a fifth of the larger event's read pairs.
+PCR slippage on a duplication produces minor products one or two bases longer or shorter,
+and sequencing errors next to a junction can make a few reads place the same duplication a
+few bases away. An event is folded into a larger one when its length differs by ≤ 2 bp
+(including 0), its junction lies within 10 bp, and it has at most a fifth of the larger
+event's read pairs. Folded events of a different length are reported as **stutter**.
 Stutter lengths and molecules are reported with the parent; when testing whether a read
 carries the parent event, the stutter junctions count too.
 
